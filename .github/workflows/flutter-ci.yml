@@ -9,10 +9,10 @@ on:
         type: string
         default: "."
       flutter-version:
-        description: "Versión de Flutter (canal stable)"
+        description: "Versión de Flutter, fijada: una versión nueva no rompe un build por sí sola"
         required: false
         type: string
-        default: "stable"
+        default: "3.44.7"
       run-tests:
         description: "Ejecutar flutter test además de analyze"
         required: false
@@ -35,7 +35,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: ${{ inputs.flutter-version }}
+          flutter-version: ${{ inputs.flutter-version }}
+          channel: stable
 
       - name: Install dependencies
         run: flutter pub get

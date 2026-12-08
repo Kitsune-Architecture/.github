@@ -1,5 +1,5 @@
 name: Spec change
-description: Un cambio en la especificación Kitsune Architecture que impacta repos aguas abajo.
+description: Un cambio en lo que dice la especificación de Kitsune Architecture · A change to what the Kitsune Architecture specification says
 title: "[spec] "
 labels: ["spec-change"]
 
@@ -7,38 +7,55 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Descripción del cambio
-      description: Qué cambia en la spec y por qué.
+      label: Qué cambia y por qué · What changes and why
+      description: >-
+        La regla o la sección (R…, §…), qué dice hoy, qué diría y el caso que lo pide.
+        The rule or section (R…, §…), what it says today, what it would say, and the case that calls for it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Tipo · Kind
+      options:
+        - "Errata: la especificación se contradice o se equivoca · Erratum"
+        - "Aclaración: un caso que ya cubría, dicho mejor · Clarification"
+        - "Añadido: algo que no cubría · Addition"
+        - "Cambio que rompe proyectos · Breaking change"
     validations:
       required: true
 
   - type: dropdown
     id: version
     attributes:
-      label: Versión de spec afectada
+      label: Versión · Version
+      description: >-
+        Una versión archivada no cambia: lo que se encuentra en ella se corrige en la siguiente.
+        An archived version does not change: what is found in it is fixed in the next one.
       options:
-        - "v2.x (actual)"
-        - "v1.x (archivada)"
-        - "Nueva versión"
+        - "La actual (versions.yaml) · The current one"
+        - "Una versión nueva · A new version"
     validations:
       required: true
 
   - type: checkboxes
     id: downstream
     attributes:
-      label: Checklist de repos aguas abajo
-      description: Marcar qué repos necesitan actualizarse por este cambio.
+      label: Qué hay que actualizar · What has to be updated
+      description: Lo que este cambio pide en cada repositorio · What this change asks of each repository
       options:
-        - label: "kitsune-architecture — README.md / README.es.md / docs/ actualizados"
-        - label: "kitsune-tools — generador actualizado, versión de pubspec.yaml bump, tests"
-        - label: "kitsune-examples — hello_flow y notes migrados a la nueva estructura"
-        - label: "Matriz de compatibilidad en README de kitsune-architecture actualizada"
-        - label: "CHANGELOG y tags de versión en cada repo afectado"
-        - label: "Milestone de organización creado/actualizado"
+        - label: "kitsune-architecture: docs/es primero, después docs/en con su source_hash · Spanish first, then English with its source_hash"
+        - label: "kitsune-architecture: la guía de migración y el CHANGELOG · The migration guide and the CHANGELOG"
+        - label: "kitsune-architecture: versions.yaml, si cambia la versión actual o la etiqueta del ejemplo · If the current version or the example's tag changes"
+        - label: "kitsune-architecture: Kitsune para Flutter y su guía, si les afecta · Kitsune for Flutter and its guide, if affected"
+        - label: "kitsune_task_flow: el código, sus pruebas de arquitectura y kitsune: spec: en pubspec.yaml · The code, its architecture tests, and kitsune: spec: in pubspec.yaml"
+        - label: "kitsune_task_flow: una etiqueta nueva, y versions.yaml apuntando a ella · A new tag, and versions.yaml pointing to it"
+        - label: ".github: el perfil, si cambia la versión actual · The profile, if the current version changes"
 
   - type: textarea
     id: notes
     attributes:
-      label: Notas adicionales
+      label: Notas · Notes
     validations:
       required: false
