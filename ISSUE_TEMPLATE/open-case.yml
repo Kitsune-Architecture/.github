@@ -1,0 +1,59 @@
+name: Open case
+description: Un caso que ninguna regla de Kitsune cubre, y cómo lo resolvió tu proyecto · A case no rule of Kitsune covers, and how your project solved it
+title: "[open case] "
+labels: ["open-case"]
+
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Es lo que tu proyecto declara en `openCases` de su `kitsune.json`. No hace falta nombrar el proyecto.
+        It is what your project declares in `openCases` of its `kitsune.json`. The project does not need to be named.
+
+  - type: input
+    id: version
+    attributes:
+      label: Versión de Kitsune · Version of Kitsune
+      description: >-
+        La Base (`base`) y, si sigue una, la forma recomendada con su versión.
+        The Base (`base`) and, if it follows one, the recommended form with its version.
+      placeholder: "3.0, Kitsune for screens 1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: case
+    attributes:
+      label: El caso · The case
+      description: >-
+        Qué pasa, con el ejemplo más pequeño que lo enseñe.
+        What happens, with the smallest example that shows it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rules
+    attributes:
+      label: Las reglas que miraste · The rules you read
+      description: >-
+        Las reglas y apartados más cercanos (R…, §…), y por qué no lo cubren.
+        The closest rules and sections (R…, §…), and why they do not cover it.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Cómo lo resolviste, y por qué · How you solved it, and why
+    validations:
+      required: true
+
+  - type: textarea
+    id: request
+    attributes:
+      label: Qué pides · What you ask for
+      description: >-
+        Lo que debería decir Kitsune, si lo tienes claro. Si quieres proponer el texto, enlaza aquí tu pull request.
+        What Kitsune should say, if you know. If you want to propose the text, link your pull request here.
+    validations:
+      required: false

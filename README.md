@@ -8,6 +8,7 @@ tiene lo que GitHub muestra y comparte para toda la organización.
 | `profile/README.md` | La portada de la organización |
 | `.github/workflows/` | Workflows reutilizables: Dart CI y Flutter CI, con la versión fijada |
 | `ISSUE_TEMPLATE/spec-change.yml` | La plantilla *Spec change*, la de por defecto en todos los repositorios |
+| `ISSUE_TEMPLATE/open-case.yml` | La plantilla *Open case*: un caso que ninguna regla cubre y cómo lo resolvió un proyecto |
 
 La especificación, sus versiones y su sitio están en
 [kitsune-architecture](https://github.com/Kitsune-Architecture/kitsune-architecture). Las normas

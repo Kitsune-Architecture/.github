@@ -9,6 +9,7 @@ for the whole organisation.
 | `profile/README.md` | The front page of the organisation on GitHub |
 | `.github/workflows/` | Reusable workflows (Dart CI, Flutter CI), called as `Kitsune-Architecture/.github/.github/workflows/<file>@main` |
 | `ISSUE_TEMPLATE/spec-change.yml` | The *Spec change* issue template, the default for every repository of the organisation |
+| `ISSUE_TEMPLATE/open-case.yml` | The *Open case* issue template: a case no rule covers and how a project solved it. `kitsune_check_dart` links to it by its file name |
 
 ## The norms
 
