@@ -33,3 +33,5 @@ form that every project shares.
 
 Un cambio en la especificación empieza por un issue con la plantilla **Spec change**.
 A change to the specification starts with an issue from the **Spec change** template.
+
+[Cómo contribuir](https://github.com/Kitsune-Architecture/.github/blob/main/CONTRIBUTING.md) · [How to contribute](https://github.com/Kitsune-Architecture/.github/blob/main/CONTRIBUTING.md#english)
