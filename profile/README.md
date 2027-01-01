@@ -29,6 +29,7 @@ form that every project shares.
 | [kitsune_task_flow](https://github.com/Kitsune-Architecture/kitsune_task_flow) | La app Flutter de referencia, de la que su tutorial toma el código · The reference Flutter app, which its tutorial takes its code from |
 | [kitsune_task_board](https://github.com/Kitsune-Architecture/kitsune_task_board) | El sitio Jaspr de referencia, del que su tutorial toma el código · The reference Jaspr site, which its tutorial takes its code from |
 | [kitsune-agents](https://github.com/Kitsune-Architecture/kitsune-agents) | El agente de Kitsune, para cualquier tecnología, solo en texto · The Kitsune agent, for any technology, only text |
+| [kitsune_check_dart](https://github.com/Kitsune-Architecture/kitsune_check_dart) | La herramienta que comprueba la Base en un proyecto de Dart · The tool that checks the Base in a Dart project |
 
 Un cambio en la especificación empieza por un issue con la plantilla **Spec change**.
 A change to the specification starts with an issue from the **Spec change** template.
