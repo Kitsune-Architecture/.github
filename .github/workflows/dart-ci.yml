@@ -9,10 +9,10 @@ on:
         type: string
         default: "."
       sdk:
-        description: "Versión del Dart SDK"
+        description: "Versión del Dart SDK, fijada: una versión nueva no rompe un build por sí sola"
         required: false
         type: string
-        default: "stable"
+        default: "3.13.3"
 
 jobs:
   analyze-and-test:
