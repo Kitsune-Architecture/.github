@@ -1,0 +1,53 @@
+name: DCO (reusable)
+
+# Every commit of a contribution is signed off by the person who sends it
+# (CONTRIBUTING.md). A merge commit brings nothing of its own and is not
+# looked at, nor is a pull request of the maintainer, who holds the copyright.
+on:
+  workflow_call:
+  pull_request: # for this repository itself
+
+permissions:
+  contents: read
+
+jobs:
+  signed-off:
+    name: Every commit is signed off
+    if: github.event.pull_request.user.login != 'UTOQINGAPP'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Look for the sign-off of each commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          commits=$(git rev-list --no-merges "$BASE..$HEAD")
+          failed=0
+          for commit in $commits; do
+            short=$(git log -1 --format='%h %s' "$commit")
+            people=$(git log -1 --format='%ae%n%ce' "$commit" | tr '[:upper:]' '[:lower:]')
+            signed=$(git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$commit" \
+              | sed -nE 's/.*<([^<>]+)>[[:space:]]*$/\1/p' | tr '[:upper:]' '[:lower:]')
+            # An agent cannot certify anything: its address does not sign.
+            if grep -qE '^noreply@(anthropic|openai)\.com$|\[bot\]@|^(cursoragent@cursor\.com|copilot@github\.com)$' <<< "$signed"; then
+              echo "::error::$short: an agent signs it. Only a person can sign off a commit."
+              failed=1
+            elif [ -z "$signed" ]; then
+              echo "::error::$short: it is not signed off."
+              failed=1
+            elif ! grep -qxFf <(printf '%s\n' "$people") <<< "$signed"; then
+              echo "::error::$short: the sign-off is not of its author."
+              failed=1
+            fi
+          done
+          if [ "$failed" -ne 0 ]; then
+            echo "To sign off the commits of your branch: git rebase --signoff origin/main, and then git push --force-with-lease."
+            echo "What it means: https://github.com/Kitsune-Architecture/.github/blob/main/CONTRIBUTING.md"
+            exit 1
+          fi
+          echo "Every commit is signed off."

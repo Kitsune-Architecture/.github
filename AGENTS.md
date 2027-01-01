@@ -8,6 +8,8 @@ for the whole organisation.
 |---|---|
 | `profile/README.md` | The front page of the organisation on GitHub |
 | `.github/workflows/` | Reusable workflows (Dart CI, Flutter CI), called as `Kitsune-Architecture/.github/.github/workflows/<file>@main` |
+| `CONTRIBUTING.md` | How to contribute to any repository of the organisation: signing off the commits (DCO), and what an agent cannot do. GitHub shows it in every repository without its own |
+| `.github/workflows/dco.yml` | The check that every commit of a contribution is signed off. Every repository calls it |
 | `ISSUE_TEMPLATE/spec-change.yml` | The *Spec change* issue template, the default for every repository of the organisation |
 | `ISSUE_TEMPLATE/open-case.yml` | The *Open case* issue template: a case no rule covers and how a project solved it. `kitsune_check_dart` links to it by its file name |
 
@@ -21,9 +23,10 @@ for the whole organisation.
 - **What the profile does repeat** (the name of the current version and the
   link to the site) **must match `versions.yaml`**. When the current version
   changes there, it changes here in the same round.
-- **Only repositories that exist are named or linked**:
-  `kitsune-architecture`, `kitsune_task_flow` and this one. A repository that is
-  only planned is not linked as if it existed.
+- **Only repositories that exist are named or linked.** One that is only
+  planned is not linked as if it existed.
+- **An agent never signs off a commit.** Only a person can certify the DCO
+  (`CONTRIBUTING.md`): never write `Signed-off-by`, nor run `git commit -s`.
 - **The *Spec change* template lists the real repositories downstream** and
   what a change to the specification has to update in them: `versions.yaml`,
   the English translation, the example and its tag.
